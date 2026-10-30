@@ -1,4 +1,4 @@
-# v1.1.0 (prepared; not published)
+# v1.1.0
 
 - Correct maintenance ATS timer accumulation and reset on utility restoration; latch completed transfer until restoration.
 - Use per-generator command-on elapsed time for configured start delays. The default zero-delay maintenance path already started generators; the correction also supports nonzero delays without active fault scenarios. Preserve tested fault timing, including GEN_START_DELAY and ATS_SLOW_TRANSFER.

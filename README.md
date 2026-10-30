@@ -1,6 +1,8 @@
 # DCPower-ICS: A Labeled ICS Dataset for Data Center Power Infrastructure
 
-Proposed corrected release: **v1.1.0**. Version-specific dataset DOI: **[DATASET_DOI_PENDING]**. Version-specific code DOI: **[CODE_DOI_PENDING]**. These are explicit prepublication placeholders, not resolvable identifiers.
+Release: **v1.1.0**. Dataset version DOI: [10.5281/zenodo.23810720](https://doi.org/10.5281/zenodo.23810720).
+
+The version-specific code DOI is assigned by the existing Zenodo–GitHub integration when this release is published. Obtain it from the [v1.1.0 release metadata](https://github.com/vheydari/DCPower-ICS/releases/tag/v1.1.0); the release tag identifies the archived source. The dataset DOI is reserved during preparation and resolves after publication.
 
 **DCPower-ICS** is a fully synthetic labeled ICS anomaly detection benchmark for data center power infrastructure, covering utility feed, PCC breaker, ATS, backup generators, BESS, UPS, IT load, cooling load, and sheddable load in a reduced-order physics-informed simulator.
 

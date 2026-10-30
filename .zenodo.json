@@ -1,0 +1,29 @@
+{
+  "title": "vheydari/DCPower-ICS: DCPower-ICS v1.1.0",
+  "version": "1.1.0",
+  "upload_type": "software",
+  "description": "Source code, pinned environment, regression tests and evaluation scripts for the fully synthetic, uncalibrated DCPower-ICS v1.1.0 dataset. Includes corrected maintenance ATS transfer and generator timing, primary observable-scenario evaluation, reference baselines and recovery sensitivity analyses. These are reproducibility and diagnostic checks, not physical-transient validation or optimized detector rankings.",
+  "creators": [
+    {
+      "name": "Heydari, Vahid",
+      "affiliation": "Morgan State University",
+      "orcid": "0000-0002-6181-6826"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23810720",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ],
+  "keywords": [
+    "synthetic dataset",
+    "industrial control systems",
+    "anomaly detection",
+    "data center power infrastructure"
+  ]
+}
