@@ -1,4 +1,7 @@
 {
+  "excluded_scenarios": [
+    "FALSE_HEALTHY_SUBSYSTEM"
+  ],
   "target": 0.05,
   "selection_seed": 42,
   "normal_rows": 53054,
@@ -8,27 +11,28 @@
   "selected_event_indices": [
     54,
     89,
-    166,
     124,
     38,
     92,
     227,
-    3,
     208,
     210,
     84,
+    242,
     70,
     101,
+    26,
     253,
     50,
-    188,
     127,
     249,
     229,
     144,
     115,
-    80
+    189,
+    80,
+    155
   ],
   "scenario_coverage": 14,
-  "independent_blocks": 233
+  "independent_blocks": 232
 }

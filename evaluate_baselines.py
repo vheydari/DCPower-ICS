@@ -2,6 +2,9 @@
 """
 DCPower-ICS — Baseline ML Anomaly Detection Evaluation
 =======================================================
+Legacy all-scenario fitting utility (secondary comparison). For the primary
+observable-scenario task and recovery sensitivities, use revision/evaluate_release.py.
+
 Trains and evaluates classical anomaly detection baselines
 on the DCPower-ICS dataset, following the SWaT/WADI evaluation
 protocol (point-adjust F1 and standard F1/precision/recall).
@@ -108,26 +111,12 @@ def point_adjust(y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
     all points in that window are credited as correctly detected.
     """
     y_adj = y_pred.copy()
-    in_attack = False
-    window_detected = False
-    window_start = 0
-
-    for i in range(len(y_true)):
-        if y_true[i] == 1 and not in_attack:
-            in_attack = True
-            window_start = i
-            window_detected = False
-
-        if in_attack:
-            if y_pred[i] == 1:
-                window_detected = True
-            if y_true[i] == 0 or i == len(y_true) - 1:
-                if window_detected:
-                    end = i if y_true[i] == 0 else i + 1
-                    y_adj[window_start:end] = 1
-                in_attack = False
-
+    for start, end in attack_segments(y_true):
+        # A flag on the first subsequent normal row must not credit the event.
+        if np.any(y_pred[start:end + 1]):
+            y_adj[start:end + 1] = 1
     return y_adj
+
 
 
 def attack_segments(y_true: np.ndarray):
@@ -344,7 +333,7 @@ def save_results_csv(results: list, out_path: str):
         for sc, sr in r.get("per_scenario_seg_recall", {}).items():
             rows.append({"model": r["model"] + f"[{sc}]",
                          "precision": None, "recall": None,
-                         "f1": sr["seg_recall"] if isinstance(sr, dict) else sr,
+                         "segment_recall": sr["seg_recall"] if isinstance(sr, dict) else sr,
                          "f1_pa": None, "prec_pa": None, "rec_pa": None})
     pd.DataFrame(rows).to_csv(out_path, index=False)
     print(f"  Results saved to: {out_path}")

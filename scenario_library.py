@@ -29,7 +29,7 @@ SCENARIOS: Dict[str, Scenario] = {
         group='maintenance',
         category='degradation',
         affected_assets=['generator_1'],
-        summary='Generator 1 requires more mechanical effort for the same electrical output.',
+        summary='Generator 1 target power is derated while utility is degraded; fuel/mechanical effort is not modeled.',
     ),
     'GEN_START_DELAY': Scenario(
         code='GEN_START_DELAY',
@@ -45,7 +45,7 @@ SCENARIOS: Dict[str, Scenario] = {
         group='maintenance',
         category='instrumentation',
         affected_assets=['pcc_breaker'],
-        summary='Breaker status reports closed while feeder current indicates an open path.',
+        summary='PCC path forced open but reported closed; identical numerical implementation to BREAKER_STATUS_SPOOF.',
     ),
     'ATS_SLOW_TRANSFER': Scenario(
         code='ATS_SLOW_TRANSFER',
@@ -149,7 +149,7 @@ SCENARIOS: Dict[str, Scenario] = {
         group='cyber',
         category='cyber-like inconsistency',
         affected_assets=['pcc_breaker'],
-        summary='Breaker status and current measurements cannot both be true.',
+        summary='Identical numerical implementation to BREAKER_POSITION_MISMATCH; telemetry cannot distinguish the named intent.',
     ),
     'POWER_METER_SPOOF': Scenario(
         code='POWER_METER_SPOOF',
@@ -181,7 +181,7 @@ SCENARIOS: Dict[str, Scenario] = {
         group='cyber',
         category='cyber-like inconsistency',
         affected_assets=['ups', 'battery'],
-        summary='OEM/device health reports healthy while plant-level consistency checks show inconsistent behavior.',
+        summary='Changes an unexported OEM health string only; no direct effect on the 40 numeric channels. Excluded from primary observable-fault evaluation.',
     ),
     'GRID_DISTURBANCE': Scenario(
         code='GRID_DISTURBANCE',
@@ -219,3 +219,9 @@ def scenario_groups() -> Dict[str, List[dict]]:
             "summary": s.summary,
         })
     return groups
+
+
+# Raw scenario identifiers remain stable; these are evaluation semantics only.
+UNOBSERVABLE_SCENARIOS = frozenset({"FALSE_HEALTHY_SUBSYSTEM"})
+MECHANISM_CLASS = {code: ("BREAKER_OPEN_REPORTED_CLOSED" if code in {
+    "BREAKER_POSITION_MISMATCH", "BREAKER_STATUS_SPOOF"} else code) for code in SCENARIOS}

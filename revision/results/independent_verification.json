@@ -1,0 +1,8 @@
+{
+  "aggregate_variants_independently_checked": 32,
+  "maintenance_rows_independently_checked": 180,
+  "normal_recovery_rows": 15183,
+  "excluded_unobservable_rows": 1535,
+  "fault_windows": 254,
+  "status": "PASS"
+}

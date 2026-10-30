@@ -1,0 +1,893 @@
+{
+  "42": [
+    {
+      "type": "brief_utility_outage",
+      "start_s": 1300.0,
+      "duration_s": 70
+    },
+    {
+      "type": "generator_test",
+      "start_s": 2584.0,
+      "duration_s": 568
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 3859.0,
+      "duration_s": 70
+    },
+    {
+      "type": "generator_test",
+      "start_s": 5247.0,
+      "duration_s": 850
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 7807.0,
+      "duration_s": 75
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 9635.0,
+      "duration_s": 65
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 11388.0,
+      "duration_s": 77
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 12257.0,
+      "duration_s": 110
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 13497.0,
+      "duration_s": 105
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 15144.0,
+      "duration_s": 78
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 16618.0,
+      "duration_s": 61
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 18209.0,
+      "duration_s": 107
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 19053.0,
+      "duration_s": 79
+    },
+    {
+      "type": "generator_test",
+      "start_s": 20127.0,
+      "duration_s": 512
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 21589.0,
+      "duration_s": 72
+    },
+    {
+      "type": "generator_test",
+      "start_s": 23091.0,
+      "duration_s": 540
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 24565.0,
+      "duration_s": 68
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 25416.0,
+      "duration_s": 82
+    },
+    {
+      "type": "generator_test",
+      "start_s": 27290.0,
+      "duration_s": 478
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 28528.0,
+      "duration_s": 97
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 30271.0,
+      "duration_s": 111
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 31692.0,
+      "duration_s": 79
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 33365.0,
+      "duration_s": 102
+    },
+    {
+      "type": "generator_test",
+      "start_s": 34662.0,
+      "duration_s": 343
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 35820.0,
+      "duration_s": 62
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 37230.0,
+      "duration_s": 111
+    },
+    {
+      "type": "generator_test",
+      "start_s": 38129.0,
+      "duration_s": 879
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 40254.0,
+      "duration_s": 61
+    },
+    {
+      "type": "generator_test",
+      "start_s": 41757.0,
+      "duration_s": 508
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 43634.0,
+      "duration_s": 103
+    },
+    {
+      "type": "generator_test",
+      "start_s": 44669.0,
+      "duration_s": 384
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 46418.0,
+      "duration_s": 75
+    },
+    {
+      "type": "generator_test",
+      "start_s": 47710.0,
+      "duration_s": 318
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 48716.0,
+      "duration_s": 105
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 49920.0,
+      "duration_s": 80
+    },
+    {
+      "type": "generator_test",
+      "start_s": 50988.0,
+      "duration_s": 557
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 52214.0,
+      "duration_s": 77
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 54119.0,
+      "duration_s": 79
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 55601.0,
+      "duration_s": 116
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 56895.0,
+      "duration_s": 106
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 58747.0,
+      "duration_s": 109
+    },
+    {
+      "type": "generator_test",
+      "start_s": 59684.0,
+      "duration_s": 683
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 62123.0,
+      "duration_s": 69
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 62982.0,
+      "duration_s": 99
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 63700.0,
+      "duration_s": 118
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 65585.0,
+      "duration_s": 106
+    },
+    {
+      "type": "generator_test",
+      "start_s": 66993.0,
+      "duration_s": 743
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 69106.0,
+      "duration_s": 84
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 70183.0,
+      "duration_s": 95
+    },
+    {
+      "type": "generator_test",
+      "start_s": 71577.0,
+      "duration_s": 596
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 73050.0,
+      "duration_s": 90
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 74801.0,
+      "duration_s": 91
+    },
+    {
+      "type": "generator_test",
+      "start_s": 76473.0,
+      "duration_s": 579
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 77910.0,
+      "duration_s": 95
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 79008.0,
+      "duration_s": 115
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 80695.0,
+      "duration_s": 104
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 82102.0,
+      "duration_s": 86
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 83652.0,
+      "duration_s": 64
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 85223.0,
+      "duration_s": 88
+    }
+  ],
+  "123": [
+    {
+      "type": "brief_utility_outage",
+      "start_s": 999.0,
+      "duration_s": 114
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 2383.0,
+      "duration_s": 109
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 4030.0,
+      "duration_s": 109
+    },
+    {
+      "type": "generator_test",
+      "start_s": 5497.0,
+      "duration_s": 329
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 7579.0,
+      "duration_s": 65
+    },
+    {
+      "type": "generator_test",
+      "start_s": 8669.0,
+      "duration_s": 707
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 10469.0,
+      "duration_s": 105
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 11652.0,
+      "duration_s": 76
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 12584.0,
+      "duration_s": 93
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 14253.0,
+      "duration_s": 96
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 15402.0,
+      "duration_s": 118
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 16967.0,
+      "duration_s": 69
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 18074.0,
+      "duration_s": 91
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 19394.0,
+      "duration_s": 89
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 20340.0,
+      "duration_s": 98
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 21843.0,
+      "duration_s": 68
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 23654.0,
+      "duration_s": 88
+    },
+    {
+      "type": "generator_test",
+      "start_s": 25514.0,
+      "duration_s": 900
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 27247.0,
+      "duration_s": 69
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 28273.0,
+      "duration_s": 102
+    },
+    {
+      "type": "generator_test",
+      "start_s": 29888.0,
+      "duration_s": 310
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 31030.0,
+      "duration_s": 120
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 31872.0,
+      "duration_s": 120
+    },
+    {
+      "type": "generator_test",
+      "start_s": 32634.0,
+      "duration_s": 462
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 34177.0,
+      "duration_s": 116
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 35708.0,
+      "duration_s": 67
+    },
+    {
+      "type": "generator_test",
+      "start_s": 36909.0,
+      "duration_s": 837
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 38706.0,
+      "duration_s": 85
+    },
+    {
+      "type": "generator_test",
+      "start_s": 40403.0,
+      "duration_s": 663
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 41871.0,
+      "duration_s": 89
+    },
+    {
+      "type": "generator_test",
+      "start_s": 42618.0,
+      "duration_s": 653
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 45110.0,
+      "duration_s": 104
+    },
+    {
+      "type": "generator_test",
+      "start_s": 46677.0,
+      "duration_s": 819
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 48363.0,
+      "duration_s": 90
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 49472.0,
+      "duration_s": 118
+    },
+    {
+      "type": "generator_test",
+      "start_s": 50644.0,
+      "duration_s": 837
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 52733.0,
+      "duration_s": 111
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 53763.0,
+      "duration_s": 107
+    },
+    {
+      "type": "generator_test",
+      "start_s": 54567.0,
+      "duration_s": 593
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 55877.0,
+      "duration_s": 87
+    },
+    {
+      "type": "generator_test",
+      "start_s": 57529.0,
+      "duration_s": 380
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 58587.0,
+      "duration_s": 87
+    },
+    {
+      "type": "generator_test",
+      "start_s": 59628.0,
+      "duration_s": 348
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 61663.0,
+      "duration_s": 107
+    },
+    {
+      "type": "generator_test",
+      "start_s": 63489.0,
+      "duration_s": 694
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 65290.0,
+      "duration_s": 101
+    },
+    {
+      "type": "generator_test",
+      "start_s": 67060.0,
+      "duration_s": 692
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 68596.0,
+      "duration_s": 90
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 70196.0,
+      "duration_s": 64
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 71136.0,
+      "duration_s": 100
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 71964.0,
+      "duration_s": 65
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 73366.0,
+      "duration_s": 81
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 74763.0,
+      "duration_s": 86
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 75940.0,
+      "duration_s": 77
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 77807.0,
+      "duration_s": 111
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 78727.0,
+      "duration_s": 105
+    },
+    {
+      "type": "generator_test",
+      "start_s": 79487.0,
+      "duration_s": 324
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 80994.0,
+      "duration_s": 97
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 82683.0,
+      "duration_s": 87
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 84521.0,
+      "duration_s": 94
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 85831.0,
+      "duration_s": 97
+    }
+  ],
+  "777": [
+    {
+      "type": "ups_bypass",
+      "start_s": 866.0,
+      "duration_s": 115
+    },
+    {
+      "type": "generator_test",
+      "start_s": 2722.0,
+      "duration_s": 893
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 4289.0,
+      "duration_s": 90
+    },
+    {
+      "type": "generator_test",
+      "start_s": 6093.0,
+      "duration_s": 446
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 7441.0,
+      "duration_s": 92
+    },
+    {
+      "type": "generator_test",
+      "start_s": 8323.0,
+      "duration_s": 891
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 10879.0,
+      "duration_s": 117
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 12808.0,
+      "duration_s": 117
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 13628.0,
+      "duration_s": 97
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 15150.0,
+      "duration_s": 117
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 16066.0,
+      "duration_s": 88
+    },
+    {
+      "type": "generator_test",
+      "start_s": 17238.0,
+      "duration_s": 368
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 19230.0,
+      "duration_s": 69
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 20647.0,
+      "duration_s": 89
+    },
+    {
+      "type": "generator_test",
+      "start_s": 22208.0,
+      "duration_s": 696
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 24162.0,
+      "duration_s": 79
+    },
+    {
+      "type": "generator_test",
+      "start_s": 25221.0,
+      "duration_s": 836
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 27836.0,
+      "duration_s": 77
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 29704.0,
+      "duration_s": 83
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 31479.0,
+      "duration_s": 120
+    },
+    {
+      "type": "generator_test",
+      "start_s": 33050.0,
+      "duration_s": 370
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 34591.0,
+      "duration_s": 98
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 36256.0,
+      "duration_s": 104
+    },
+    {
+      "type": "generator_test",
+      "start_s": 38027.0,
+      "duration_s": 810
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 40465.0,
+      "duration_s": 102
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 42329.0,
+      "duration_s": 61
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 43452.0,
+      "duration_s": 119
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 44283.0,
+      "duration_s": 114
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 45932.0,
+      "duration_s": 89
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 46638.0,
+      "duration_s": 64
+    },
+    {
+      "type": "generator_test",
+      "start_s": 47507.0,
+      "duration_s": 795
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 49098.0,
+      "duration_s": 110
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 50971.0,
+      "duration_s": 109
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 52557.0,
+      "duration_s": 96
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 53900.0,
+      "duration_s": 78
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 55360.0,
+      "duration_s": 84
+    },
+    {
+      "type": "generator_test",
+      "start_s": 56667.0,
+      "duration_s": 572
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 58379.0,
+      "duration_s": 102
+    },
+    {
+      "type": "generator_test",
+      "start_s": 59392.0,
+      "duration_s": 838
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 62081.0,
+      "duration_s": 114
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 62839.0,
+      "duration_s": 72
+    },
+    {
+      "type": "generator_test",
+      "start_s": 63788.0,
+      "duration_s": 477
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 65445.0,
+      "duration_s": 104
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 66905.0,
+      "duration_s": 95
+    },
+    {
+      "type": "generator_test",
+      "start_s": 68225.0,
+      "duration_s": 500
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 69840.0,
+      "duration_s": 64
+    },
+    {
+      "type": "generator_test",
+      "start_s": 70561.0,
+      "duration_s": 685
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 71943.0,
+      "duration_s": 105
+    },
+    {
+      "type": "generator_test",
+      "start_s": 73053.0,
+      "duration_s": 552
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 74974.0,
+      "duration_s": 64
+    },
+    {
+      "type": "generator_test",
+      "start_s": 76119.0,
+      "duration_s": 599
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 78278.0,
+      "duration_s": 100
+    },
+    {
+      "type": "generator_test",
+      "start_s": 79651.0,
+      "duration_s": 420
+    },
+    {
+      "type": "brief_utility_outage",
+      "start_s": 81618.0,
+      "duration_s": 92
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 82463.0,
+      "duration_s": 99
+    },
+    {
+      "type": "generator_test",
+      "start_s": 83876.0,
+      "duration_s": 376
+    },
+    {
+      "type": "ups_bypass",
+      "start_s": 85216.0,
+      "duration_s": 100
+    }
+  ]
+}

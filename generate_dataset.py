@@ -9,11 +9,11 @@ DESIGN
 The released benchmark follows the two-part design described in the paper:
 
 1. Training split: 24 hours of normal operation with planned maintenance
-   events. Generator load tests, UPS bypass windows, and load shed drills are
+   events. Generator load tests, UPS bypass windows, and brief utility-outage drills are
    all labeled normal (label=0).
 2. Test split: pure grid-connected normal windows alternating with labeled
    fault/anomaly windows. Test normal windows do not include planned
-   maintenance events, following the SWaT/WADI-style fault-detection protocol.
+   maintenance events; recovery after scenarios can remain in normal rows.
 3. Maintenance robustness: evaluated separately using maintenance windows in
    the training split.
 
@@ -34,6 +34,8 @@ Usage
 import argparse
 import csv
 import json
+import hashlib
+from pathlib import Path
 import os
 import random
 import sys
@@ -74,7 +76,7 @@ ALL_COLUMNS = ["timestamp"] + NUMERIC_FIELDS + ["label", "attack_scenario"]
 # SHORT events fit within a normal window (120-300s)
 SHORT_EVENTS = [
     {"name": "ups_bypass",     "min_s": 60,  "max_s": 120, "settle_s": 0},
-    {"name": "load_shed_test", "min_s": 60,  "max_s": 120, "settle_s": 30},
+    {"name": "brief_utility_outage", "min_s": 60,  "max_s": 120, "settle_s": 30},
 ]
 # LONG events get dedicated standalone windows (labeled normal, no attack follows)
 LONG_EVENT = {"name": "generator_test", "min_s": 300, "max_s": 900, "settle_s": 60}
@@ -151,7 +153,7 @@ def _run_ups_bypass(state, duration_s, dt, t, rows, log):
     return t
 
 
-def _run_load_shed_test(state, duration_s, dt, t, rows, log):
+def _run_brief_utility_outage(state, duration_s, dt, t, rows, log):
     t_start = t
     state.utility_degraded  = True
     state.utility_available = False
@@ -167,7 +169,7 @@ def _run_load_shed_test(state, duration_s, dt, t, rows, log):
         obs = pm.step(state, dt)
         rows.append(_row(obs, t, 0, ""))
         t += dt
-    log.append({"type": "load_shed_test", "start_s": round(t_start, 1),
+    log.append({"type": "brief_utility_outage", "start_s": round(t_start, 1),
                 "duration_s": duration_s})
     return t
 
@@ -175,7 +177,7 @@ def _run_load_shed_test(state, duration_s, dt, t, rows, log):
 RUNNERS = {
     "generator_test": _run_generator_test,
     "ups_bypass":     _run_ups_bypass,
-    "load_shed_test": _run_load_shed_test,
+    "brief_utility_outage": _run_brief_utility_outage,
 }
 
 
@@ -247,15 +249,9 @@ def generate_test(hours, dt, seed, normal_min=120, normal_max=300,
                   attack_min=90, attack_max=180,
                   warmup_s=300, scenarios=None, verbose=True):
     """
-    Test split following the SWaT/WADI evaluation protocol.
-
-    Normal windows between attacks are PURE GRID-CONNECTED (no maintenance
-    events). This matches the SWaT methodology and produces per-scenario F1
-    directly comparable to published ICS anomaly detection benchmarks.
-
-    Detectors trained on the diverse training split (which includes generator
-    tests, UPS bypass, load shed drills) must generalise correctly to pure
-    grid-connected normal operation — this is the intended evaluation.
+    Test split contrasts grid-connected normal reference periods with scripted
+    scenarios, some of which change operating mode. Normal-labeled rows can
+    contain recovery effects. This is not an arbitrary-mode detection benchmark.
 
     Normal: 120-300s  |  Attack: 90-180s  |  Attack ratio: ~38%
     """
@@ -344,14 +340,23 @@ def write_meta(out_dir, train_rows, test_rows, train_events,
     n_a = sum(1 for r in test_rows if r["label"]==1)
     meta = {
         "dataset_name": "DCPower-ICS",
-        "version": "1.0",
+        "version": "1.1.0",
         "description": (
             "Labeled ICS anomaly detection benchmark for data center power "
             "infrastructure. The training split includes planned maintenance "
-            "events labeled as normal. The test split alternates pure normal "
+            "events labeled as normal. Generator tests and brief utility outages use the same interruption mechanism. The test split alternates grid-connected normal "
             "windows and labeled fault/anomaly windows."
         ),
-        "generation": {k: v for k, v in vars(args).items()},
+        "generation": {k: v for k, v in vars(args).items() if k not in {"out_dir", "quiet"}},
+        "source_sha256": {name: hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in ["plant_model.py", "generate_dataset.py", "scenario_library.py"]},
+        "evaluation": {
+            "primary_excluded_scenarios": sorted(sl.UNOBSERVABLE_SCENARIOS),
+            "mechanism_class": sl.MECHANISM_CLASS,
+            "recovery_ignore_seconds": 60,
+            "raw_labels_unchanged": True,
+            "scope": "Grid-connected normal reference periods versus scripted scenarios; some scenarios change operating mode."
+        },
+        "maintenance_mechanisms": {"generator_test": "long utility interruption with automatic shedding", "brief_utility_outage": "short utility interruption with automatic shedding (formerly load_shed_test)", "ups_bypass": "UPS bypass"},
         "splits": {
             "train": {
                 "file": "dcpower_train.csv",

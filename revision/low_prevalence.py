@@ -4,6 +4,9 @@ python low_prevalence.py --data-dir DATA --target .01 --seed 42 --output subset_
 """
 import argparse,json
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from scenario_library import UNOBSERVABLE_SCENARIOS
 import numpy as np
 import pandas as pd
 
@@ -13,7 +16,9 @@ def select(data_dir,target,seed):
  normal=d.label.eq(0).to_numpy();n0=int(normal.sum());budget=int(np.floor(target*n0/(1-target)))
  events=meta['test_attack_log'];rng=np.random.default_rng(seed);reachable={0: []}
  for ei in rng.permutation(len(events)):
-  e=events[int(ei)];mask=(d.timestamp>=e['start_s'])&(d.timestamp<e['start_s']+e['duration_s']);n=int(mask.sum())
+  e=events[int(ei)]
+  if e['scenario'] in UNOBSERVABLE_SCENARIOS:continue
+  mask=(d.timestamp>=e['start_s'])&(d.timestamp<e['start_s']+e['duration_s']);n=int(mask.sum())
   assert d.loc[mask,'label'].eq(1).all() and d.loc[mask,'attack_scenario'].eq(e['scenario']).all()
   # Subset-sum: maximize retained whole-event duration without exceeding budget.
   for total, prior in list(reachable.items()):
@@ -26,7 +31,7 @@ def select(data_dir,target,seed):
  idx=np.flatnonzero(selected);out=d.iloc[idx][['timestamp','label','attack_scenario']].copy();out.insert(0,'source_row',idx);out['event_id']=event_id[idx]
  # Gaps are segment boundaries. Never join across them in a temporal detector.
  out['block_id']=np.cumsum(np.r_[True,np.diff(idx)!=1])-1
- report={'target':target,'selection_seed':seed,'normal_rows':n0,'positive_budget':budget,'positive_rows':used,'actual_prevalence':used/len(out),'selected_event_indices':chosen,'scenario_coverage':int(out.loc[out.label==1,'attack_scenario'].nunique()),'independent_blocks':int(out.block_id.nunique())}
+ report={'excluded_scenarios':sorted(UNOBSERVABLE_SCENARIOS),'target':target,'selection_seed':seed,'normal_rows':n0,'positive_budget':budget,'positive_rows':used,'actual_prevalence':used/len(out),'selected_event_indices':chosen,'scenario_coverage':int(out.loc[out.label==1,'attack_scenario'].nunique()),'independent_blocks':int(out.block_id.nunique())}
  assert used<=budget and len(out)==n0+used
  return out,report
 if __name__=='__main__':

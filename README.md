@@ -1,8 +1,6 @@
 # DCPower-ICS: A Labeled ICS Dataset for Data Center Power Infrastructure
 
-[![Zenodo Dataset](https://img.shields.io/badge/Data-Zenodo-green)](https://doi.org/10.5281/zenodo.20358618)
-[![Zenodo Code](https://img.shields.io/badge/Code%20DOI-Zenodo-blue)](https://doi.org/10.5281/zenodo.20358594)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen)](http://157.151.204.244:5003/)
+Proposed corrected release: **v1.1.0**. Version-specific dataset DOI: **[DATASET_DOI_PENDING]**. Version-specific code DOI: **[CODE_DOI_PENDING]**. These are explicit prepublication placeholders, not resolvable identifiers.
 
 **DCPower-ICS** is a fully synthetic labeled ICS anomaly detection benchmark for data center power infrastructure, covering utility feed, PCC breaker, ATS, backup generators, BESS, UPS, IT load, cooling load, and sheddable load in a reduced-order physics-informed simulator.
 
@@ -12,7 +10,7 @@ This repository contains only the code needed to reproduce the paper dataset, va
 
 ```bash
 # 1. Install dependencies
-pip install -r requirements.txt
+pip install -r requirements-repro.txt
 
 # 2. Generate the paper dataset: 24h train + 24h test at 1 Hz
 python generate_dataset.py --train-hours 24 --test-hours 24 --seed 42 --out-dir dcpower_dataset
@@ -20,10 +18,11 @@ python generate_dataset.py --train-hours 24 --test-hours 24 --seed 42 --out-dir 
 # 3. Validate and explore the generated dataset
 python validate_eda_dcpower.py --data-dir dcpower_dataset
 
-# 4. Run the five unsupervised baseline sanity checks
-python evaluate_baselines.py --data-dir dcpower_dataset
+# 4. Run the paper evaluation, exclusions, references and independent audit
+python revision/reproduce.py --output reproduced
 
-# 5. Launch the Flask baseline demo locally
+# 5. Optional demo dependencies and launch (not the paper evaluation)
+pip install -r requirements.txt
 python api_server_baselines.py --data-dir dcpower_dataset --host 127.0.0.1 --port 5003
 ```
 
@@ -62,7 +61,7 @@ Each CSV has 43 columns: `timestamp`, 40 numeric process variables, `label`, and
 DCPower-ICS follows the two-part design described in the manuscript:
 
 1. **Fault detection:** the test split alternates normal windows and labeled fault/anomaly windows. Test normal windows do not include scheduled maintenance, but may contain recovery from prior scenarios.
-2. **Maintenance robustness:** planned generator load tests, UPS bypass windows, and load shed drills appear in the training split and are labeled normal. These windows can be used to evaluate maintenance-mode false-alarm behavior.
+2. **Maintenance robustness:** planned generator load tests, UPS bypass windows, and brief utility-outage drills appear in the training split and are labeled normal. These windows can be used to evaluate maintenance-mode false-alarm behavior.
 
 ## Scenario Catalogue
 
@@ -87,23 +86,29 @@ Planned maintenance events are not fault scenarios and are labeled normal.
 - PCA reconstruction
 - MLP AutoEncoder
 
-The default threshold is the 95th percentile of fitting anomaly scores (`--contamination 0.05`): full training for Isolation Forest/PCA/MLP, and deterministic 10,000/20,000-row fitting subsets for SVM/LOF. The archived per-scenario CSV column named `f1` actually reports segment recall; the revision results use the explicit name `segment_recall`. These results are intended as technical validation/sanity checks, not optimized leaderboard claims.
+The default threshold is the 95th percentile of fitting anomaly scores (`--contamination 0.05`): full training for Isolation Forest/PCA/MLP, and deterministic 10,000/20,000-row fitting subsets for SVM/LOF. Per-scenario outputs explicitly name `segment_recall`; the full report also provides point-wise scores with the common normal-reference rows. These results are intended as technical validation/sanity checks, not optimized leaderboard claims.
 
-## Revision analyses and scope
+## Corrected release and evaluation scope
 
-See [`revision/README.md`](revision/README.md) for the measurement-only maintenance ablation, physical diagnostics, and whole-event 1–5% evaluation subsets. The original simulator and dataset-generation files are unchanged. The new scripts read the deposited data; the three-seed analysis also generates supplementary training traces in memory without replacing the deposited files.
+The normal test reference periods are grid-connected; some scripted scenarios change utility or operating mode. Results do not establish fault discrimination under arbitrary legitimate modes. Generator-test and brief-outage events use the same utility-interruption mechanism with different duration/recovery schedules; UPS bypass is the other distinct maintenance intervention. Shedding during outages is automatic. The raw 40-channel schema, scenario identifiers and binary labels remain unchanged.
 
-The simulator is fully synthetic and not calibrated to a facility. Frequency/voltage are algebraic heuristics, without swing/governor/AVR dynamics. Exact bus power balance is not enforced. The maintenance ATS timer resets each step; the nominal generator startup delay is zero. Labels mark scenario activation rather than a validated physical cause; `FALSE_HEALTHY_SUBSYSTEM` has no direct effect on exported numeric channels and the two breaker scenarios share an implementation. These limitations exclude physical transient, protection, power-quality, or standards-compliance validation. Maintenance FAR depends on feature selection and calibration and does not establish a novel unsolved detection problem.
+The ATS timer accumulates during maintenance utility interruptions and resets on return to utility. Nominal generator start delay is zero; nonzero delay uses command-on elapsed time independent of scenario age. The named GEN_START_DELAY fault retains its scenario-age gate, including when activation follows an existing generator command. Regression tests preserve the original scripted fault trajectories.
 
-Version-specific dataset: https://doi.org/10.5281/zenodo.20358618 (concept: 20358617). Original archived code: https://doi.org/10.5281/zenodo.20358594 (concept: 20358593). These code DOIs identify the original release, not the newly added revision analysis folder.
+The primary evaluation excludes all positive rows of FALSE_HEALTHY_SUBSYSTEM (an unexported string with no direct numeric effect). It retains 243 windows / 31,811 positives and all 53,054 normal rows. The raw all-22-scenario comparison is secondary. BREAKER_POSITION_MISMATCH and BREAKER_STATUS_SPOOF map to one BREAKER_OPEN_REPORTED_CLOSED class; both event sets remain binary positives. Multiclass users cannot infer the alleged physical/cyber intent from numeric channels.
+
+A separate sensitivity excludes only normal-labeled rows in [event end, event end+60 s). It removes 15,183 normal rows, never active faults, and does not repair recovery dynamics. Four inclusion masks and the class mapping are supplied by revision/evaluate_release.py. No labels are silently changed.
+
+See revision/README.md for exact protocols. Maintenance fitting/scoring uses training rows; FAR is an in-sample diagnostic, not held-out generalization. The three-flag and grid-envelope rules expose structural shortcuts. Point adjustment credits entire events after one positive-row flag and can overstate timeliness; the first subsequent normal row cannot credit an event. Metrics are sanity checks, not a leaderboard.
+
+The simulator is synthetic and uncalibrated. Voltage/frequency remain algebraic heuristics without swing/governor/AVR dynamics, and the frequency imbalance offset has a nonphysical sign. Exact bus power balance is not enforced. This release does not validate electrical transients, power quality, protection or standards compliance. The ATS correction does not remove those limitations.
+
+Use Python 3.12.14 and requirements-repro.txt for numerical reproduction. Seeds 42,123,777 vary generated data; detector seed stays42. Run python -m unittest discover -s tests -v. CHANGELOG.md documents the correction and preserved original releases.
 
 ## Live Demo
 
-An optional live demo is available at:
+The local demo is optional. No hosted demo is asserted to run this corrected release.
 
-**http://157.151.204.244:5003/**
-
-The live demo uses the same simulator and five baseline detectors. Each browser session receives an isolated simulation state.
+The demo uses this simulator and five detector families, but subsamples training to 20,000 rows and has a separate fallback training path. Its scores are illustrative and do not reproduce the manuscript tables. Each browser session receives an isolated simulation state.
 
 > **Note:** The live demo is provided as a non-archival illustration only. It is not required to reproduce the dataset, validation checks, or baseline results. For reproducibility, use the Zenodo dataset DOI and the archived code release described in the paper.
 

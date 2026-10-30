@@ -1,4 +1,7 @@
 {
+  "excluded_scenarios": [
+    "FALSE_HEALTHY_SUBSYSTEM"
+  ],
   "target": 0.01,
   "selection_seed": 42,
   "normal_rows": 53054,

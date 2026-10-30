@@ -1,0 +1,181 @@
+data_seed,detector_seed,features,detector,calibration,condition,rows,flagged,far_pct,threshold,warnings
+42,42,all40,IForest,grid,generator_test,8538,8538,100.0,0.4760833677867684,
+42,42,all40,IForest,grid,ups_bypass,1612,1605,99.56575682382135,0.4760833677867684,
+42,42,all40,IForest,grid,brief_utility_outage,2284,2284,100.0,0.4760833677867684,
+42,42,all40,IForest,grid,maintenance,12434,12427,99.94370275052276,0.4760833677867684,
+42,42,all40,IForest,grid,grid,73400,3670,5.0,0.4760833677867684,
+42,42,all40,IForest,all_normal,generator_test,8538,3291,38.54532677442024,0.5908051597156879,
+42,42,all40,IForest,all_normal,ups_bypass,1612,2,0.12406947890818859,0.5908051597156879,
+42,42,all40,IForest,all_normal,brief_utility_outage,2284,945,41.37478108581436,0.5908051597156879,
+42,42,all40,IForest,all_normal,maintenance,12434,4238,34.0839633263632,0.5908051597156879,
+42,42,all40,IForest,all_normal,grid,73400,0,0.0,0.5908051597156879,
+42,42,all40,PCA,grid,generator_test,8538,2563,30.01873975169829,0.04120488464832306,
+42,42,all40,PCA,grid,ups_bypass,1612,68,4.218362282878412,0.04120488464832306,
+42,42,all40,PCA,grid,brief_utility_outage,2284,789,34.5446584938704,0.04120488464832306,
+42,42,all40,PCA,grid,maintenance,12434,3420,27.505227601737168,0.04120488464832306,
+42,42,all40,PCA,grid,grid,73400,3670,5.0,0.04120488464832306,
+42,42,all40,PCA,all_normal,generator_test,8538,2235,26.17709065354884,0.05214840918779373,
+42,42,all40,PCA,all_normal,ups_bypass,1612,25,1.5508684863523574,0.05214840918779373,
+42,42,all40,PCA,all_normal,brief_utility_outage,2284,696,30.472854640980735,0.05214840918779373,
+42,42,all40,PCA,all_normal,maintenance,12434,2956,23.773524207817275,0.05214840918779373,
+42,42,all40,PCA,all_normal,grid,73400,1213,1.6525885558583107,0.05214840918779373,
+42,42,all40,AE,grid,generator_test,8538,2085,24.420238931834152,0.05401640385389328,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,grid,ups_bypass,1612,455,28.225806451612907,0.05401640385389328,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,grid,brief_utility_outage,2284,652,28.546409807355516,0.05401640385389328,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,grid,maintenance,12434,3192,25.67154576162136,0.05401640385389328,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,grid,grid,73400,3670,5.0,0.05401640385389328,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,all_normal,generator_test,8538,1700,19.910986179433124,0.0644863173365593,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,all_normal,ups_bypass,1612,293,18.176178660049626,0.0644863173365593,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,all_normal,brief_utility_outage,2284,562,24.605954465849386,0.0644863173365593,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,all_normal,maintenance,12434,2555,20.548496059192537,0.0644863173365593,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,all40,AE,all_normal,grid,73400,1614,2.198910081743869,0.0644863173365593,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,IForest,grid,generator_test,8538,8538,100.0,0.4850575958419609,
+42,42,measurement22,IForest,grid,ups_bypass,1612,88,5.459057071960298,0.4850575958419609,
+42,42,measurement22,IForest,grid,brief_utility_outage,2284,2284,100.0,0.4850575958419609,
+42,42,measurement22,IForest,grid,maintenance,12434,10910,87.74328454238378,0.4850575958419609,
+42,42,measurement22,IForest,grid,grid,73400,3670,5.0,0.4850575958419609,
+42,42,measurement22,IForest,all_normal,generator_test,8538,3319,38.873272429140314,0.5868512749072649,
+42,42,measurement22,IForest,all_normal,ups_bypass,1612,0,0.0,0.5868512749072649,
+42,42,measurement22,IForest,all_normal,brief_utility_outage,2284,976,42.73204903677758,0.5868512749072649,
+42,42,measurement22,IForest,all_normal,maintenance,12434,4295,34.54238378639215,0.5868512749072649,
+42,42,measurement22,IForest,all_normal,grid,73400,0,0.0,0.5868512749072649,
+42,42,measurement22,PCA,grid,generator_test,8538,2024,23.70578589833685,0.05027744919061661,
+42,42,measurement22,PCA,grid,ups_bypass,1612,122,7.568238213399504,0.05027744919061661,
+42,42,measurement22,PCA,grid,brief_utility_outage,2284,583,25.52539404553415,0.05027744919061661,
+42,42,measurement22,PCA,grid,maintenance,12434,2729,21.947884831912496,0.05027744919061661,
+42,42,measurement22,PCA,grid,grid,73400,3670,5.0,0.05027744919061661,
+42,42,measurement22,PCA,all_normal,generator_test,8538,1689,19.78215038650738,0.05906139686703682,
+42,42,measurement22,PCA,all_normal,ups_bypass,1612,68,4.218362282878412,0.05906139686703682,
+42,42,measurement22,PCA,all_normal,brief_utility_outage,2284,488,21.36602451838879,0.05906139686703682,
+42,42,measurement22,PCA,all_normal,maintenance,12434,2245,18.055332153771918,0.05906139686703682,
+42,42,measurement22,PCA,all_normal,grid,73400,2010,2.73841961852861,0.05906139686703682,
+42,42,measurement22,AE,grid,generator_test,8538,2553,29.901616303583978,0.034811463207006454,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,grid,ups_bypass,1612,135,8.37468982630273,0.034811463207006454,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,grid,brief_utility_outage,2284,744,32.57443082311734,0.034811463207006454,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,grid,maintenance,12434,3432,27.601737172269587,0.034811463207006454,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,grid,grid,73400,3670,5.0,0.034811463207006454,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,all_normal,generator_test,8538,1811,21.211056453501993,0.04178113490343094,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,all_normal,ups_bypass,1612,66,4.094292803970223,0.04178113490343094,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,all_normal,brief_utility_outage,2284,575,25.175131348511382,0.04178113490343094,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,all_normal,maintenance,12434,2452,19.720122245456007,0.04178113490343094,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+42,42,measurement22,AE,all_normal,grid,73400,1721,2.344686648501362,0.04178113490343094,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,IForest,grid,generator_test,9548,9548,100.0,0.475400596802391,
+123,42,all40,IForest,grid,ups_bypass,2302,2302,100.0,0.475400596802391,
+123,42,all40,IForest,grid,brief_utility_outage,1920,1920,100.0,0.475400596802391,
+123,42,all40,IForest,grid,maintenance,13770,13770,100.0,0.475400596802391,
+123,42,all40,IForest,grid,grid,72092,3605,5.000554846584919,0.475400596802391,
+123,42,all40,IForest,all_normal,generator_test,9548,3379,35.38961038961039,0.5877676523634541,
+123,42,all40,IForest,all_normal,ups_bypass,2302,6,0.26064291920069504,0.5877676523634541,
+123,42,all40,IForest,all_normal,brief_utility_outage,1920,884,46.041666666666664,0.5877676523634541,
+123,42,all40,IForest,all_normal,maintenance,13770,4269,31.00217864923747,0.5877676523634541,
+123,42,all40,IForest,all_normal,grid,72092,0,0.0,0.5877676523634541,
+123,42,all40,PCA,grid,generator_test,9548,3011,31.53540008378718,0.0419512577354908,
+123,42,all40,PCA,grid,ups_bypass,2302,118,5.125977410947002,0.0419512577354908,
+123,42,all40,PCA,grid,brief_utility_outage,1920,752,39.166666666666664,0.0419512577354908,
+123,42,all40,PCA,grid,maintenance,13770,3881,28.184458968772695,0.0419512577354908,
+123,42,all40,PCA,grid,grid,72092,3605,5.000554846584919,0.0419512577354908,
+123,42,all40,PCA,all_normal,generator_test,9548,2555,26.759530791788855,0.05638142675161362,
+123,42,all40,PCA,all_normal,ups_bypass,2302,33,1.4335360556038228,0.05638142675161362,
+123,42,all40,PCA,all_normal,brief_utility_outage,1920,639,33.28125,0.05638142675161362,
+123,42,all40,PCA,all_normal,maintenance,13770,3227,23.43500363108206,0.05638142675161362,
+123,42,all40,PCA,all_normal,grid,72092,946,1.312212173334073,0.05638142675161362,
+123,42,all40,AE,grid,generator_test,9548,3228,33.808127356514454,0.03118627518415451,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,grid,ups_bypass,2302,1057,45.91659426585578,0.03118627518415451,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,grid,brief_utility_outage,1920,780,40.625,0.03118627518415451,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,grid,maintenance,13770,5065,36.78286129266522,0.03118627518415451,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,grid,grid,72092,3605,5.000554846584919,0.03118627518415451,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,all_normal,generator_test,9548,1859,19.470046082949306,0.04096018150448799,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,all_normal,ups_bypass,2302,644,27.975673327541266,0.04096018150448799,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,all_normal,brief_utility_outage,1920,529,27.552083333333332,0.04096018150448799,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,all_normal,maintenance,13770,3032,22.018881626724767,0.04096018150448799,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,all40,AE,all_normal,grid,72092,1142,1.5840869999445153,0.04096018150448799,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,IForest,grid,generator_test,9548,9548,100.0,0.4876500418534148,
+123,42,measurement22,IForest,grid,ups_bypass,2302,170,7.38488271068636,0.4876500418534148,
+123,42,measurement22,IForest,grid,brief_utility_outage,1920,1920,100.0,0.4876500418534148,
+123,42,measurement22,IForest,grid,maintenance,13770,11638,84.51706608569354,0.4876500418534148,
+123,42,measurement22,IForest,grid,grid,72092,3605,5.000554846584919,0.4876500418534148,
+123,42,measurement22,IForest,all_normal,generator_test,9548,3428,35.9028068705488,0.5836359638003908,
+123,42,measurement22,IForest,all_normal,ups_bypass,2302,0,0.0,0.5836359638003908,
+123,42,measurement22,IForest,all_normal,brief_utility_outage,1920,860,44.79166666666667,0.5836359638003908,
+123,42,measurement22,IForest,all_normal,maintenance,13770,4288,31.140159767610747,0.5836359638003908,
+123,42,measurement22,IForest,all_normal,grid,72092,1,0.0013871164622981744,0.5836359638003908,
+123,42,measurement22,PCA,grid,generator_test,9548,2188,22.91579388353582,0.052694760262966156,
+123,42,measurement22,PCA,grid,ups_bypass,2302,177,7.688966116420504,0.052694760262966156,
+123,42,measurement22,PCA,grid,brief_utility_outage,1920,565,29.427083333333332,0.052694760262966156,
+123,42,measurement22,PCA,grid,maintenance,13770,2930,21.278140885984023,0.052694760262966156,
+123,42,measurement22,PCA,grid,grid,72092,3605,5.000554846584919,0.052694760262966156,
+123,42,measurement22,PCA,all_normal,generator_test,9548,1802,18.873062421449518,0.06280523538589478,
+123,42,measurement22,PCA,all_normal,ups_bypass,2302,89,3.8662033014769768,0.06280523538589478,
+123,42,measurement22,PCA,all_normal,brief_utility_outage,1920,472,24.583333333333332,0.06280523538589478,
+123,42,measurement22,PCA,all_normal,maintenance,13770,2363,17.160493827160494,0.06280523538589478,
+123,42,measurement22,PCA,all_normal,grid,72092,1901,2.6369083948288297,0.06280523538589478,
+123,42,measurement22,AE,grid,generator_test,9548,2506,26.24633431085044,0.04757533594965935,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,grid,ups_bypass,2302,194,8.42745438748914,0.04757533594965935,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,grid,brief_utility_outage,1920,608,31.666666666666664,0.04757533594965935,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,grid,maintenance,13770,3308,24.02323892519971,0.04757533594965935,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,grid,grid,72092,3605,5.000554846584919,0.04757533594965935,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,all_normal,generator_test,9548,1732,18.139924591537497,0.05624460056424141,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,all_normal,ups_bypass,2302,100,4.344048653344918,0.05624460056424141,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,all_normal,brief_utility_outage,1920,460,23.958333333333336,0.05624460056424141,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,all_normal,maintenance,13770,2292,16.64488017429194,0.05624460056424141,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+123,42,measurement22,AE,all_normal,grid,72092,1890,2.62165011374355,0.05624460056424141,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,IForest,grid,generator_test,11124,11124,100.0,0.48201962510848273,
+777,42,all40,IForest,grid,ups_bypass,1906,1897,99.52780692549842,0.48201962510848273,
+777,42,all40,IForest,grid,brief_utility_outage,1783,1783,100.0,0.48201962510848273,
+777,42,all40,IForest,grid,maintenance,14813,14804,99.93924255721326,0.48201962510848273,
+777,42,all40,IForest,grid,grid,71096,3555,5.0002813097783285,0.48201962510848273,
+777,42,all40,IForest,all_normal,generator_test,11124,3702,33.27939590075513,0.580289625455356,
+777,42,all40,IForest,all_normal,ups_bypass,1906,8,0.4197271773347324,0.580289625455356,
+777,42,all40,IForest,all_normal,brief_utility_outage,1783,559,31.35165451486259,0.580289625455356,
+777,42,all40,IForest,all_normal,maintenance,14813,4269,28.819280361844324,0.580289625455356,
+777,42,all40,IForest,all_normal,grid,71096,0,0.0,0.580289625455356,
+777,42,all40,PCA,grid,generator_test,11124,4331,38.933836749370734,0.04359712451696396,
+777,42,all40,PCA,grid,ups_bypass,1906,69,3.620146904512067,0.04359712451696396,
+777,42,all40,PCA,grid,brief_utility_outage,1783,606,33.987661245092546,0.04359712451696396,
+777,42,all40,PCA,grid,maintenance,14813,5006,33.794639843380814,0.04359712451696396,
+777,42,all40,PCA,grid,grid,71096,3555,5.0002813097783285,0.04359712451696396,
+777,42,all40,PCA,all_normal,generator_test,11124,3329,29.92628550880978,0.06711266934871674,
+777,42,all40,PCA,all_normal,ups_bypass,1906,8,0.4197271773347324,0.06711266934871674,
+777,42,all40,PCA,all_normal,brief_utility_outage,1783,453,25.406618059450363,0.06711266934871674,
+777,42,all40,PCA,all_normal,maintenance,14813,3790,25.585634240194423,0.06711266934871674,
+777,42,all40,PCA,all_normal,grid,71096,390,0.5485540677393946,0.06711266934871674,
+777,42,all40,AE,grid,generator_test,11124,2983,26.815893563466382,0.030601993203163147,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,grid,ups_bypass,1906,979,51.36411332633788,0.030601993203163147,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,grid,brief_utility_outage,1783,564,31.632080762759397,0.030601993203163147,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,grid,maintenance,14813,4526,30.55424289475461,0.030601993203163147,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,grid,grid,71096,3555,5.0002813097783285,0.030601993203163147,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,all_normal,generator_test,11124,1729,15.542970154620638,0.03861169144511223,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,all_normal,ups_bypass,1906,701,36.77859391395592,0.03861169144511223,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,all_normal,brief_utility_outage,1783,369,20.69545709478407,0.03861169144511223,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,all_normal,maintenance,14813,2799,18.895564706676566,0.03861169144511223,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,all40,AE,all_normal,grid,71096,1374,1.9325981771126364,0.03861169144511223,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,IForest,grid,generator_test,11124,11124,100.0,0.4937868902967051,
+777,42,measurement22,IForest,grid,ups_bypass,1906,51,2.6757607555089193,0.4937868902967051,
+777,42,measurement22,IForest,grid,brief_utility_outage,1783,1783,100.0,0.4937868902967051,
+777,42,measurement22,IForest,grid,maintenance,14813,12958,87.47721595895497,0.4937868902967051,
+777,42,measurement22,IForest,grid,grid,71096,3555,5.0002813097783285,0.4937868902967051,
+777,42,measurement22,IForest,all_normal,generator_test,11124,3682,33.099604458827756,0.5765986527055322,
+777,42,measurement22,IForest,all_normal,ups_bypass,1906,0,0.0,0.5765986527055322,
+777,42,measurement22,IForest,all_normal,brief_utility_outage,1783,602,33.763320246775095,0.5765986527055322,
+777,42,measurement22,IForest,all_normal,maintenance,14813,4284,28.920542766488893,0.5765986527055322,
+777,42,measurement22,IForest,all_normal,grid,71096,0,0.0,0.5765986527055322,
+777,42,measurement22,PCA,grid,generator_test,11124,3357,30.17799352750809,0.051841042935848236,
+777,42,measurement22,PCA,grid,ups_bypass,1906,103,5.403987408184681,0.051841042935848236,
+777,42,measurement22,PCA,grid,brief_utility_outage,1783,471,26.41615255187886,0.051841042935848236,
+777,42,measurement22,PCA,grid,maintenance,14813,3931,26.537500843853373,0.051841042935848236,
+777,42,measurement22,PCA,grid,grid,71096,3555,5.0002813097783285,0.051841042935848236,
+777,42,measurement22,PCA,all_normal,generator_test,11124,2504,22.509888529306004,0.06685128062963486,
+777,42,measurement22,PCA,all_normal,ups_bypass,1906,35,1.8363064008394543,0.06685128062963486,
+777,42,measurement22,PCA,all_normal,brief_utility_outage,1783,363,20.35894559730791,0.06685128062963486,
+777,42,measurement22,PCA,all_normal,maintenance,14813,2902,19.59089988523594,0.06685128062963486,
+777,42,measurement22,PCA,all_normal,grid,71096,1371,1.9283785304377181,0.06685128062963486,
+777,42,measurement22,AE,grid,generator_test,11124,1973,17.736425746134486,0.036632515490055084,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,grid,ups_bypass,1906,124,6.505771248688353,0.036632515490055084,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,grid,brief_utility_outage,1783,363,20.35894559730791,0.036632515490055084,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,grid,maintenance,14813,2460,16.607034361709307,0.036632515490055084,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,grid,grid,71096,3555,5.0002813097783285,0.036632515490055084,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,all_normal,generator_test,11124,1458,13.106796116504855,0.04234451428055763,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,all_normal,ups_bypass,1906,72,3.777544596012592,0.04234451428055763,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,all_normal,brief_utility_outage,1783,286,16.040381379697138,0.04234451428055763,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,all_normal,maintenance,14813,1816,12.259501788969148,0.04234451428055763,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.
+777,42,measurement22,AE,all_normal,grid,71096,2366,3.3278946776189944,0.04234451428055763,Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet.

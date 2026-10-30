@@ -1,4 +1,4 @@
-"""Data-center onsite power plant digital twin for the DCPower-ICS dataset."""
+"""Data-center onsite power plant reduced-order simulator for the DCPower-ICS dataset."""
 
 from __future__ import annotations
 
@@ -66,6 +66,9 @@ class PowerPlantState:
     gen2_p: float = 0.0
     gen1_runtime_s: float = 0.0
     gen2_runtime_s: float = 0.0
+    # Command-on elapsed time; independent of fault-scenario activation.
+    gen1_start_elapsed_s: float = 0.0
+    gen2_start_elapsed_s: float = 0.0
 
     ups_mode: str = "ONLINE"
     ups_bypass: int = 0
@@ -181,6 +184,7 @@ def _controller(s: PowerPlantState, dt: float) -> None:
         s.gen2_cmd = 0
         s.load_shed_stage = 0
         s.ats_state = "UTILITY"
+        s.ats_timer = 0.0
     else:
         if s.active_scenario == "UNSCHEDULED_BLACK_START" and s.scenario_age < 22:
             s.controller_mode = "Unscheduled black start / restart sequence"
@@ -193,8 +197,11 @@ def _controller(s: PowerPlantState, dt: float) -> None:
             s.gen2_cmd = 1 if load > 780 else 0
             s.load_shed_stage = 1 if load > 850 else 0
         transfer_delay = 8.0 * s.health.ats_delay_factor
-        s.ats_timer += dt
-        if s.ats_timer > transfer_delay and (s.gen1_running or s.gen2_running):
+        # Accumulate during any utility-degradation transfer, including maintenance.
+        # Latch a completed transfer until utility restoration resets the cycle.
+        if s.ats_state != "GENERATOR":
+            s.ats_timer += dt
+        if s.ats_state == "GENERATOR" or (s.ats_timer > transfer_delay and (s.gen1_running or s.gen2_running)):
             s.controller_mode = "Islanded operation"
             s.ats_state = "GENERATOR"
             s.pcc_breaker_cmd = 0
@@ -241,7 +248,6 @@ def step(s: PowerPlantState, dt: float = 1.0) -> dict:
         s.scenario_age += dt
     else:
         s.scenario_age = 0.0
-        s.ats_timer = 0.0
 
     _apply_hidden_health(s)
 
@@ -265,13 +271,20 @@ def step(s: PowerPlantState, dt: float = 1.0) -> dict:
     _controller(s, dt)
 
     load = s.it_load_kw + s.cooling_kw + s.noncritical_kw
+    for unit in (1, 2):
+        eligible = getattr(s, f"gen{unit}_cmd") and getattr(s, f"gen{unit}_ready") and not getattr(s, f"gen{unit}_fault")
+        name = f"gen{unit}_start_elapsed_s"
+        setattr(s, name, getattr(s, name) + dt if eligible else 0.0)
     target_per_gen = min(GEN_RATED_KW * 0.82, max(120.0, load / max(1, s.gen1_cmd + s.gen2_cmd)))
+    # Preserve the named fault's activation-relative 18-second gate even if
+    # the generator was already commanded on before that scenario began.
+    gen1_delay_age = s.scenario_age if s.active_scenario == "GEN_START_DELAY" else s.gen1_start_elapsed_s
     s.gen1_running, s.gen1_breaker, s.gen1_p, s.gen1_runtime_s = _gen_step(
         s.gen1_cmd, s.gen1_running, s.gen1_ready, s.gen1_fault, s.gen1_p, s.gen1_runtime_s,
-        target_per_gen, s.health.gen_start_delay_s["gen1"], s.scenario_age, s.health.gen_efficiency["gen1"], dt)
+        target_per_gen, s.health.gen_start_delay_s["gen1"], gen1_delay_age, s.health.gen_efficiency["gen1"], dt)
     s.gen2_running, s.gen2_breaker, s.gen2_p, s.gen2_runtime_s = _gen_step(
         s.gen2_cmd, s.gen2_running, s.gen2_ready, s.gen2_fault, s.gen2_p, s.gen2_runtime_s,
-        target_per_gen, s.health.gen_start_delay_s["gen2"], s.scenario_age, s.health.gen_efficiency["gen2"], dt)
+        target_per_gen, s.health.gen_start_delay_s["gen2"], s.gen2_start_elapsed_s, s.health.gen_efficiency["gen2"], dt)
 
     if s.active_scenario == "GEN_START_DELAY" and s.scenario_age < 16:
         s.gen1_p = 0.0

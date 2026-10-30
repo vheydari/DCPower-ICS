@@ -1,4 +1,4 @@
-"""Read-only release audit and maintenance feature ablation. No simulator changes.
+"""Release diagnostics and maintenance feature ablation.
 Run: python revision_analysis.py --data-dir DATA --code-dir CODE --out-dir RESULTS
 """
 import argparse, json, hashlib, platform, sys, warnings
@@ -19,12 +19,12 @@ STATUS_COMMAND = ['utility_available','utility_degraded','PCC_breaker','PCC_brea
 
 def masks(df, log):
  out={}
- for kind in ['generator_test','ups_bypass','load_shed_test']:
+ for kind in ['generator_test','ups_bypass','brief_utility_outage']:
   m=np.zeros(len(df),bool)
   for e in log:
    if e['type']==kind: m |= (df.timestamp>=e['start_s']) & (df.timestamp<e['start_s']+e['duration_s'])
   out[kind]=np.asarray(m)
- out['maintenance']=out['generator_test']|out['ups_bypass']|out['load_shed_test']
+ out['maintenance']=out['generator_test']|out['ups_bypass']|out['brief_utility_outage']
  # Same explicit definition for every seed and feature set; flags define evaluation subsets only.
  out['grid'] = np.asarray((df.utility_available==1)&(df.utility_degraded==0)&
   (df.GEN1_cmd==0)&(df.GEN2_cmd==0)&(df.GEN1_P<5)&(df.GEN2_P<5)&
@@ -56,7 +56,7 @@ def audit(train,test,meta):
    'generator_abs_step_max_kw':{c:float(d[c].diff().abs().max()) for c in ['GEN1_P','GEN2_P']}}
  out['metadata_keys']=list(meta)
  out['events']={k:{'n':sum(e['type']==k for e in meta['train_maintenance_log']),
-  'rows':sum(e['duration_s'] for e in meta['train_maintenance_log'] if e['type']==k)} for k in ['generator_test','ups_bypass','load_shed_test']}
+  'rows':sum(e['duration_s'] for e in meta['train_maintenance_log'] if e['type']==k)} for k in ['generator_test','ups_bypass','brief_utility_outage']}
  out['fault_duration']=[min(e['duration_s'] for e in meta['test_attack_log']),max(e['duration_s'] for e in meta['test_attack_log'])]
  out['scenario_counts']=pd.Series([e['scenario'] for e in meta['test_attack_log']]).value_counts().to_dict()
  return out
@@ -72,15 +72,17 @@ def main():
  'data_sha256':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.data_dir.glob('*') if f.is_file()},
  'code_sha256':{f:hashlib.sha256((a.code_dir/f).read_bytes()).hexdigest() for f in ['plant_model.py','generate_dataset.py','scenario_library.py']}}
  (a.out_dir/'environment.json').write_text(json.dumps(env,indent=2))
- results=[]
+ results=[]; saved_scores={}; seed_logs={}
  for ds in [42,123,777]:
   if ds==42: d=train;log=meta['train_maintenance_log']
   else:
    rows,log=gen.generate_train(24,1.,ds,verbose=False);d=pd.DataFrame(rows)
+  seed_logs[str(ds)]=log
   mm=masks(d,log)
   for feat,cols in [('all40',allcols),('measurement22',continuous)]:
    X=StandardScaler().fit_transform(d[cols].to_numpy(dtype=np.float32))
    for model,s,ws in scores(X,42):
+    saved_scores[f'{ds}__{feat}__{model}']=s
     # Fit uses the full normal split; thresholds use either grid or all normal rows.
     for calibration,cm in [('grid',mm['grid']),('all_normal',np.ones(len(d),bool))]:
      threshold=float(np.quantile(s[cm],.95));pred=s>threshold
@@ -88,6 +90,8 @@ def main():
       results.append(dict(data_seed=ds,detector_seed=42,features=feat,detector=model,calibration=calibration,condition=kind,rows=int(m.sum()),flagged=int(pred[m].sum()),far_pct=float(100*pred[m].mean()),threshold=threshold,warnings='; '.join(ws)))
     pd.DataFrame(results).to_csv(a.out_dir/'maintenance_ablation.csv',index=False)
     print(ds,feat,model,[(k,round(100*(s[m]>np.quantile(s[mm['grid']],.95)).mean(),2)) for k,m in mm.items()],flush=True)
+ np.savez_compressed(a.out_dir/'maintenance_scores.npz',**saved_scores)
+ (a.out_dir/'seed_event_logs.json').write_text(json.dumps(seed_logs,indent=2))
  print('DONE',flush=True)
 if __name__=='__main__':
  with threadpool_limits(limits=2):main()
